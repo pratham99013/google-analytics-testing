@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        nav {
+            background: rgba(0,0,0,0.3);
+            padding: 15px 0;
+            text-align: center;
+        }
+
+        nav button {
+            background: white;
+            border: none;
+            padding: 10px 25px;
+            margin: 0 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+
+        nav button:hover {
+            background: #f0f0f0;
+        }
+
+        nav button.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 70px);
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            max-width: 600px;
+            margin: 20px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: #667eea;
+            margin-top: 0;
+        }
+
+        p {
+            color: #555;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        #status {
+            font-size: 20px;
+            margin: 20px 0;
+            color: #555;
+            min-height: 30px;
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 120px);
+            grid-gap: 10px;
+            margin: 20px auto;
+        }
+
+        .cell {
+            width: 120px;
+            height: 120px;
+            background: #f0f0f0;
+            border: none;
+            font-size: 48px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            border-radius: 10px;
+        }
+
+        .cell:hover:not(:disabled) {
+            background: #e0e0e0;
+        }
+
+        .cell:disabled {
+            cursor: not-allowed;
+        }
+
+        .cell.x {
+            color: #667eea;
+        }
+
+        .cell.o {
+            color: #764ba2;
+        }
+
+        button#reset {
+            padding: 12px 30px;
+            font-size: 18px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button#reset:hover {
+            background: #5568d3;
+        }
+
+        .game-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .game-item {
+            background: #f8f8f8;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        .game-item h3 {
+            color: #667eea;
+            margin: 0 0 8px 0;
+        }
+
+        .game-item p {
+            margin: 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <button onclick="showPage('game')" class="active" id="nav-game">Play Game</button>
+        <button onclick="showPage('about')" id="nav-about">About</button>
+        <button onclick="showPage('more')" id="nav-more">More Games</button>
+    </nav>
+
+    <!-- Game Page -->
+    <div id="game" class="page active">
+        <div class="container">
+            <h1>Tic Tac Toe</h1>
+            <div id="status">Player X's turn</div>
+            <div class="board" id="board">
+                <button class="cell" data-index="0"></button>
+                <button class="cell" data-index="1"></button>
+                <button class="cell" data-index="2"></button>
+                <button class="cell" data-index="3"></button>
+                <button class="cell" data-index="4"></button>
+                <button class="cell" data-index="5"></button>
+                <button class="cell" data-index="6"></button>
+                <button class="cell" data-index="7"></button>
+                <button class="cell" data-index="8"></button>
+            </div>
+            <button id="reset">Reset Game</button>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page">
+        <div class="container">
+            <h2>About Tic Tac Toe</h2>
+            <p>Tic Tac Toe, also known as Noughts and Crosses, is a classic paper-and-pencil game that has entertained people for centuries. The game is played on a 3x3 grid where two players take turns marking spaces with their symbols (X and O). The objective is simple yet strategic: be the first player to get three of your marks in a horizontal, vertical, or diagonal row. Despite its simplicity, the game involves tactical thinking and pattern recognition. When both players play optimally, the game always results in a draw, making it a perfect introduction to game theory and strategic thinking for players of all ages.</p>
+        </div>
+    </div>
+
+    <!-- More Games Page -->
+    <div id="more" class="page">
+        <div class="container">
+            <h2>More Games Like This</h2>
+            <ul class="game-list">
+                <li class="game-item">
+                    <h3>Connect Four</h3>
+                    <p>A vertical strategy game where players drop colored discs into a grid, aiming to connect four pieces in a row horizontally, vertically, or diagonally before their opponent does.</p>
+                </li>
+                <li class="game-item">
+                    <h3>Dots and Boxes</h3>
+                    <p>Players take turns drawing lines between dots on a grid. When a player completes a box, they claim it and get another turn. The player with the most boxes at the end wins.</p>
+                </li>
+                <li class="game-item">
+                    <h3>Gomoku (Five in a Row)</h3>
+                    <p>Similar to Tic Tac Toe but played on a larger board (typically 15x15), where players must align five pieces in a row to win, offering more complexity and strategic depth.</p>
+                </li>
+                <li class="game-item">
+                    <h3>Reversi (Othello)</h3>
+                    <p>A strategy board game where players place discs on an 8x8 board, flipping opponent pieces by trapping them between their own. The player with the most pieces at the end wins.</p>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        const cells = document.querySelectorAll('.cell');
+        const status = document.getElementById('status');
+        const resetBtn = document.getElementById('reset');
+        
+        let board = ['', '', '', '', '', '', '', '', ''];
+        let currentPlayer = 'X';
+        let gameActive = true;
+
+        const winPatterns = [
+            [0, 1, 2], [3, 4, 5], [6, 7, 8],
+            [0, 3, 6], [1, 4, 7], [2, 5, 8],
+            [0, 4, 8], [2, 4, 6]
+        ];
+
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.querySelectorAll('nav button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(pageName).classList.add('active');
+            document.getElementById('nav-' + pageName).classList.add('active');
+        }
+
+        function handleCellClick(e) {
+            const index = e.target.dataset.index;
+            
+            if (board[index] !== '' || !gameActive) {
+                return;
+            }
+
+            board[index] = currentPlayer;
+            e.target.textContent = currentPlayer;
+            e.target.classList.add(currentPlayer.toLowerCase());
+            e.target.disabled = true;
+
+            if (checkWin()) {
+                status.textContent = `Player ${currentPlayer} wins!`;
+                gameActive = false;
+                return;
+            }
+
+            if (board.every(cell => cell !== '')) {
+                status.textContent = "It's a draw!";
+                gameActive = false;
+                return;
+            }
+
+            currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+            status.textContent = `Player ${currentPlayer}'s turn`;
+        }
+
+        function checkWin() {
+            return winPatterns.some(pattern => {
+                const [a, b, c] = pattern;
+                return board[a] !== '' && 
+                       board[a] === board[b] && 
+                       board[a] === board[c];
+            });
+        }
+
+        function resetGame() {
+            board = ['', '', '', '', '', '', '', '', ''];
+            currentPlayer = 'X';
+            gameActive = true;
+            status.textContent = "Player X's turn";
+            
+            cells.forEach(cell => {
+                cell.textContent = '';
+                cell.disabled = false;
+                cell.classList.remove('x', 'o');
+            });
+        }
+
+        cells.forEach(cell => {
+            cell.addEventListener('click', handleCellClick);
+        });
+
+        resetBtn.addEventListener('click', resetGame);
+    </script>
+</body>
+</html>
